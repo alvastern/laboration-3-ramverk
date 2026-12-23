@@ -66,7 +66,7 @@ onMounted(loadBooks)
 </script>
 
 <template>
-  <main>
+  <main class="books-page">
     <h1>Harry Potter-böcker</h1>
 
     <p v-if="error" role="alert">{{ error }}</p>
@@ -88,9 +88,28 @@ onMounted(loadBooks)
 </template>
 
 <style scoped>
+.books-page {
+  box-sizing: border-box;
+  min-height: calc(100dvh - 4.5rem);
+  padding: clamp(2rem, 6vw, 5rem) max(1.25rem, calc((100% - 44rem) / 2));
+  background: linear-gradient(160deg, #44252b, #211a19 55%);
+  color: #f5ebdc;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #8e6e4d;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: normal;
+  line-height: 1.15;
+}
+
 ul {
-  list-style: none;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 li {
@@ -98,10 +117,41 @@ li {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  padding: 0.5rem 0;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid #644c3c;
 }
 
-button {
-  padding: 0.35rem 0.75rem;
+li span:first-child {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+li span:nth-child(2) {
+  color: #ddcfc0;
+}
+
+li button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #8e6e4d;
+  background: transparent;
+  color: #f4d19b;
+  font: inherit;
+  cursor: pointer;
+}
+
+li button:hover:not(:disabled) {
+  background: #e1be86;
+  color: #211a19;
+}
+
+li button:focus-visible {
+  outline: 2px solid #e1be86;
+  outline-offset: 3px;
+}
+
+li button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 </style>

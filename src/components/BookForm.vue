@@ -51,12 +51,27 @@ function submitBook() {
 <style scoped>
 form {
   display: grid;
-  gap: 0.75rem;
-  max-width: 24rem;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  margin-top: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #8e6e4d;
+  background: #302326;
+  color: #f5ebdc;
+}
+
+h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: normal;
 }
 
 label {
   display: block;
+  color: #ddcfc0;
 }
 
 input[type='text'],
@@ -64,11 +79,41 @@ input[type='number'] {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #8e6e4d;
+  background: #211a19;
+  color: #f5ebdc;
+  font: inherit;
+}
+
+input[type='checkbox'] {
+  accent-color: #e1be86;
 }
 
 button {
   justify-self: start;
-  padding: 0.5rem 1rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid #e1be86;
+  background: transparent;
+  color: #f4d19b;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e1be86;
+  color: #211a19;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #e1be86;
+  outline-offset: 3px;
 }
 </style>
