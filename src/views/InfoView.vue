@@ -1,3 +1,4 @@
+/*Denna fil innehåller vyn för information om min erfarenhet av Vue*/
 <template>
   <main class="info">
     <article>

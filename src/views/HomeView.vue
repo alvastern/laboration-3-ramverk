@@ -1,3 +1,5 @@
+/* Denna fil innehåller vyn för startsidan
+
 <script setup>
 import { RouterLink } from 'vue-router'
 

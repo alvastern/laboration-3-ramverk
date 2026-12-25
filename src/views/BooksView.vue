@@ -1,3 +1,5 @@
+/*  Denna fil innehåller vyn för att visa böcker */
+
 <script setup>
 import { onMounted, ref } from 'vue'
 import BookForm from '../components/BookForm.vue'
@@ -7,10 +9,12 @@ const loading = ref(true)
 const saving = ref(false)
 const error = ref('')
 
+// Asynkron funktion för att hämta böcker från min API och uppdatera komponenten
 async function loadBooks() {
   loading.value = true
   error.value = ''
 
+  // Try för att hämta böcker och fånga upp eventuella fel
   try {
     const response = await fetch('/api/books')
 
@@ -26,6 +30,7 @@ async function loadBooks() {
   }
 }
 
+// Asynkron funktion för att ändra böcker i API:et
 async function changeBooks(url, options) {
   saving.value = true
   error.value = ''
@@ -46,6 +51,7 @@ async function changeBooks(url, options) {
   }
 }
 
+// Asynkron funktion för att lägga till en bok i API:et
 function addBook(book) {
   return changeBooks('/api/books', {
     method: 'POST',
@@ -54,6 +60,7 @@ function addBook(book) {
   })
 }
 
+// Asynkron funktion för att ta bort en bok från API:et
 function removeBook(book) {
   if (window.confirm(`Vill du ta bort ”${book.title}”?`)) {
     return changeBooks(`/api/books/${book.id}`, {
@@ -66,13 +73,16 @@ onMounted(loadBooks)
 </script>
 
 <template>
+  <!-- Vyn för att visa böckerna i webbapplikationen -->
   <main class="books-page">
     <h1>Harry Potter-böcker</h1>
 
+    <!--Felmeddelande-->
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="loading">Hämtar böcker …</p>
     <p v-else-if="books.length === 0 && !error">Det finns inga böcker ännu.</p>
 
+    <!--Lista där böckerna visas-->
     <ul v-else-if="books.length">
       <li v-for="book in books" :key="book.id">
         <span>{{ book.book_number }}. {{ book.title }}</span>

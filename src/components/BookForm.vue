@@ -1,3 +1,5 @@
+/* Denna fil innehåller komponenten för att lägga till en bok */
+
 <script setup>
 import { ref } from 'vue'
 
@@ -11,6 +13,7 @@ const title = ref('')
 const bookNumber = ref(1)
 const isRead = ref(false)
 
+// Funktion för att skicka bokdata till föräldrakomponenten när formuläret skickas
 function submitBook() {
   const cleanTitle = title.value.trim()
   if (!cleanTitle) return
@@ -23,7 +26,8 @@ function submitBook() {
 }
 </script>
 
-<template>
+<template>¨
+<!--Formulär för att lägga till en bok-->
   <form @submit.prevent="submitBook">
     <h2>Lägg till en bok</h2>
 
